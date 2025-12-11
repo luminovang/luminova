@@ -34,6 +34,9 @@ use Luminova\Exceptions\{
     InvalidArgumentException
 };
 
+/**
+ * @see https://luminova.ng/docs/0.0.0/foundation-classes/luminova-utility-class
+ */
 final class Luminova 
 {
     /**
@@ -62,7 +65,7 @@ final class Luminova
      * 
      * @var string NOVAKIT_VERSION
      */
-    public const NOVAKIT_VERSION = '3.0.0';
+    public const NOVAKIT_VERSION = '3.0.1';
 
     /**
      * Luminova directory parent names.

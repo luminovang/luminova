@@ -43,7 +43,7 @@ use function substr;
  * - {@see Boot::cli()}      Bootstrap the application for CLI commands.
  * - {@see Boot::autoload()} Resolve and initialize the application autoloader.
  *
- * @see https://luminova.ng/docs/0.0.0/boot/autoload
+ * @link https://luminova.ng/docs/0.0.0/boot/autoload
  */
 final class Boot
 {
@@ -729,7 +729,7 @@ final class Boot
             $target = $target();
         }
 
-        $config['status'] = 'ideal';
+        $config['status'] = 0;
         $config['version'] = is_string($version) ? trim($version) : '';
         $config['paths']['target'] = is_string($target) ? self::toPath(trim($target)) : '';
 
@@ -747,7 +747,7 @@ final class Boot
 
         if (
             self::$phpvci === [] 
-            || (self::$phpvci['status'] ?? 0) >= 0
+            || (self::$phpvci['status'] ?? 0) !== 0
         ) {
             return;
         }

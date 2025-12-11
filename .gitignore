@@ -9,6 +9,7 @@ command.phar
 index.html
 git.ssh
 cli.help
+CHANGELOG.md
 .fleet
 .idea
 .vscode

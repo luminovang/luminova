@@ -112,7 +112,17 @@ final class Performance
      * Stop measuring time and memory usage, and display performance metrics.
      * 
      * @param string|null $style Optional CSS style rules for the profiling container.
-     * @param array|null $command Command information for CLI profiling (default: null).
+     * @param array{
+     *     group?: string,
+     *     name?: string,
+     *     command?: string|array<int, string>,
+     *     input?: string|null,
+     *     classMethod?: string,
+     *     arguments?: list<string>,
+     *     options?: array<array-key, mixed>,
+     *     argv?: array<int, string>,
+     *     params?: array<int, mixed>
+     * }|null $command Command information for CLI profiling (default: null).
      * 
      * **Command structure:**
      *
@@ -758,7 +768,17 @@ final class Performance
     /**
      * Display performance metrics when making CLI Command request.
      * 
-     * @param array|null $command The additional command information passed by router.
+     * @param array{
+     *     group?: string,
+     *     name?: string,
+     *     command?: string|array<int, string>,
+     *     input?: string,
+     *     classMethod?: string,
+     *     arguments?: list<string>,
+     *     options?: array<array-key, mixed>,
+     *     argv?: array<int, string>,
+     *     params?: array<int, mixed>
+     * }|null $command The additional command information passed by router.
      * 
      * {@var array{group, name, input, options, arguments} $commands
      * 

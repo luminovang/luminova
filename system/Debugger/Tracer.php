@@ -149,7 +149,7 @@ final class Tracer
      * @param (callable(array $debug, array $points):void)|null $onBreak Optional callback executed before stopping.
      * @param bool $return   If true, returns debug info instead of exiting.
      *
-     * @return array<string,mixed>|null Returns debug info when triggered in return mode, otherwise null.
+     * @return array{identifier: int, file: string|null, line: int|null, label: string|null, data: mixed}|null Returns debug info when triggered in return mode, otherwise null.
      *
      * @example - Basic usage:
      * ```php

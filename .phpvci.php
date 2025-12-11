@@ -25,13 +25,12 @@
  *     enabled: bool,
  *     version: string,
  *     paths: array{
- *         target: string|callable():string
+ *         target: string
  *     }
  * }
  *
  * **Dynamic Resolution:**
- * The `paths.target` support callable values, allowing
- * framework releases to be resolved at runtime.
+ * The `paths.target` allows target framework releases to be resolved at runtime.
  *
  * This is useful for applications serving multiple API versions through
  * versioned URIs, such as `https://example.com/api/v1/`.
@@ -57,15 +56,7 @@
  *     'enabled' => true,
  *     'version' => '^3.8',
  *     'paths' => [
- *         'target' => static function (): string {
- *             $version = match (true) {
- *                 str_contains($_SERVER['REQUEST_URI'] ?? '', '/api/v2/') => '3.9.1',
- *                 str_contains($_SERVER['REQUEST_URI'] ?? '', '/api/v1/') => '3.8.0',
- *                 default => '3.9.1',
- *             };
- *
- *             return "/opt/phpvci.packages/releases/{$version}";
- *         },
+ *         'target' => '/opt/phpvci.packages/releases/3.9.5',
  *     ],
  * ];
  * ```
@@ -88,16 +79,16 @@ return [
     /**
      * Shared framework installation paths.
      * 
-     * @var array{target:string|callable():string}
+     * @var array{target:string}
      */
     'paths' => [
         /**
          * Target framework release directory.
          *
-         * Accepts an absolute directory path or a callable returning one.
+         * Accepts an absolute directory path
          *
-         * @var string|callable():string
+         * @var string
          */
-        'target' => '/opt/phpvci.packages/releases/3.9.1',
+        'target' => '/opt/phpvci.packages/releases/3.9.5',
     ],
 ];

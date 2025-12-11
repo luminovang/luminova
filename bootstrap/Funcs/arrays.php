@@ -8,7 +8,7 @@ declare(strict_types=1);
  * @copyright (c) Nanoblock Technology Ltd
  * @license See LICENSE file
  * @link https://luminova.ng
- * @see https://luminova.ng/docs/0.0.0/global/functions
+ * @link https://luminova.ng/docs/0.0.0/global-helpers/namespaced-helper-functions
  */
 namespace Luminova\Funcs;
 
@@ -156,7 +156,7 @@ function array_duplicates(
  * @throws InvalidArgumentException If the encoding is empty, invalid, or unsupported.
  * @throws \Luminova\Exceptions\BadMethodCallException If an unsupported escape context is specified.
  *
- * @link https://luminova.ng/docs/0.0.0/functions/escaper
+ * @link https://luminova.ng/docs/0.0.0/security-validations/input-escaping
  *
  * @example - Example:
  * ```php
@@ -522,7 +522,7 @@ function to_object(array|string $input): object|bool
  * @return array|false Returns the parsed array, or false on failure.
  * 
  * @see Listifier
- * @link https://luminova.ng/docs/0.0.0/utilities/string-listification
+ * @link https://luminova.ng/docs/0.0.0/components/string-listification
  * 
  *
  * @example - Example:
@@ -555,7 +555,7 @@ function list_to_array(string $list): array|bool
  * @return bool Returns true if all list items exist in the array; false otherwise.
  * 
  * @see Listifier
- * @link https://luminova.ng/docs/0.0.0/utilities/string-listification
+ * @link https://luminova.ng/docs/0.0.0/components/string-listification
  */
 function list_in_array(string $list, array $array = []): bool 
 {
@@ -592,7 +592,7 @@ function list_in_array(string $list, array $array = []): bool
  * @return bool Returns true if valid; false otherwise.
  * 
  * @see Listifier
- * @link https://luminova.ng/docs/0.0.0/utilities/string-listification
+ * @link https://luminova.ng/docs/0.0.0/components/string-listification
  */
 function is_list(string $input): bool 
 {
@@ -821,7 +821,7 @@ function array_extend_default(array $default, array $new): array
  *
  * @return void
  * @since 3.3.4
- * @see https://luminova.ng/docs/3.3.0/global/functions#lmv-docs-array-merge-result
+ * @link https://luminova.ng/docs/0.0.0/global-helpers/namespaced-helper-functions#lmv-docs-array-merge-result
  * 
  * @example - Example:
  * ```php

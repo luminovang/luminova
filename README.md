@@ -27,11 +27,7 @@
 
 ## Overview
 
-Luminova is a modular PHP framework for building maintainable web applications and command-line tools. It supports **MVC** and **HMVC** application structures, flexible routing, native PHP views, database access, request handling, and a set of built-in tools for common application tasks.
-
-Configure the features your application needs, keep application code organized, and use the same project to build websites, APIs, and CLI commands.
-
-> This repository provides the Luminova project skeleton and application bootstrapping. For detailed usage and API references, see the [official documentation](https://luminova.ng/docs).
+This repository provides the Luminova project skeleton and application bootstrapping. It includes starter configuration and examples for **MVC** and **HMVC** applications.
 
 ## Contents
 
@@ -44,7 +40,7 @@ Configure the features your application needs, keep application code organized, 
   - [Attribute-based routing](#attribute-based-routing)
   - [Method-based routing](#method-based-routing)
   - [Render a view](#render-a-view)
-- [NovaKit commands](#novakit-commands)
+- [Novakit commands](#novakit-commands)
 - [Configuration](#configuration)
 - [Documentation and support](#documentation-and-support)
 - [Contributing](#contributing)
@@ -67,8 +63,6 @@ Configure the features your application needs, keep application code organized, 
 - **Caching and services:** Share application services and use supported caching integrations.
 - **AI integrations:** Access supported AI model integrations when your application needs them.
 - **Configurable features:** Adjust framework behavior through application environment settings.
-
-See the [documentation](https://luminova.ng/docs) for feature details, configuration options, and supported integrations.
 
 ## Requirements
 
@@ -107,31 +101,26 @@ Start the built-in development server:
 php novakit server
 ```
 
-Open [http://localhost:8000](http://localhost:8000) in your browser.
-
-Use the built-in server for local development. Configure Apache or Nginx and your document root appropriately for deployment.
+Open the URL printed by Novakit in your browser.
 
 ## Project structure
 
-The exact structure can vary as your application grows. The main directories include:
-
-```text
-app/
-├── Config/             # Application configuration
-├── Controllers/        # HTTP and CLI controllers
-├── Models/             # Application models
-├── Views/              # Application view templates
-└── Modules/            # Optional HMVC modules
-bootstrap/              # Framework bootstrap and helper functions
-bin/                    # Console entry points and commands
-public/                 # Public web root and front controller
-resources/              # Application resources and views
-routes/                 # Method-based route definitions
-writeable/              # Private storage, logs, cache, sessions, and temp files
-system/                 # Framework system and installed packages
-```
-
-Keep private files and runtime data out of the public web root. In production, point your web server at the project's `public/` directory.
+| Path | What to edit |
+| --- | --- |
+| `app/Application.php` | Application lifecycle hooks and initialization. |
+| `app/Kernel.php` | Service registration and resolution. |
+| `app/Config/` | Application, database, session, template, and integration settings. |
+| `app/Controllers/` and `app/Console/` | HTTP controllers, routable CLI controllers, and Novakit commands. |
+| `app/Models/` | Application models. |
+| `app/Modules/` | Optional HMVC modules. |
+| `app/Tasks/` | Database-backed queues and filesystem schedules. |
+| `bootstrap/` | Bootstrap helpers and constants. |
+| `bin/` | Console entry points. |
+| `resources/Views/` | Application templates. |
+| `routes/` | Method-based route definitions. |
+| `public/` | Web entry point and public assets. |
+| `system/` | Framework system files and installed packages. |
+| `writeable/` | Application logs, caches, and other runtime files. |
 
 ## Quick start
 
@@ -143,31 +132,29 @@ Enable attribute routing in your environment configuration:
 feature.route.attributes = true
 ```
 
-Then define a controller and route:
+The scaffold provides a home controller in `app/Controllers/Http/MainController.php`. Its route follows this pattern.
 
 ```php
 // /app/Controllers/Http/MainController.php
-
-<?php
 
 namespace App\Controllers\Http;
 
 use Luminova\Attributes\Prefix;
 use Luminova\Attributes\Route;
-use Luminova\Base\Controller;
+use Luminova\Base\Http\AbstractController;
 
 #[Prefix('/(:base)', exclude: ['api'])]
-class MainController extends Controller
+class MainController extends AbstractController
 {
     #[Route('/', methods: ['GET'])]
-    public function index(): int
+    public function home(): int
     {
         return $this->view('index');
     }
 }
 ```
 
-This maps a `GET` request to `/` to the controller's `index()` method. See the [routing documentation](https://luminova.ng/docs) for route patterns, middleware, and additional options.
+This maps `GET /` to the controller’s `home()` method. See [HTTP Routing](https://luminova.ng/docs/0.0.0/routing/http-requests-routing).
 
 ### Method-based routing
 
@@ -177,51 +164,26 @@ If you prefer defining routes in route files, disable attribute routing:
 feature.route.attributes = false
 ```
 
-Create a controller:
+Keep the controller’s `home()` action and configure the routing contexts in `public/index.php`. Register the route in `routes/web.php`.
 
 ```php
-// /app/Controllers/Http/MainController.php
+use Luminova\Routing\Router;
 
-<?php
-namespace App\Controllers\Http;
-
-use Luminova\Base\Controller;
-
-class MainController extends Controller
-{
-  public function index(): int
-  {
-    return $this->view('index');
-  }
-}
+Router::get('/', 'MainController::home');
 ```
 
-Register the route in `routes/web.php`:
-
-```php
-// /routes/web.php
-
-$route->get('/', 'MainController::index');
-```
-
-You can also register callback handlers where appropriate. Use the router and helper APIs documented for your installed Luminova version.
+See [Method-Based Routing](https://luminova.ng/docs/0.0.0/routing/method-based-routing-definition) for context configuration and callback handlers.
 
 ### Render a view
 
-From a controller, return a view response:
-
-```php
-return $this->view('index');
-```
-
-You can pass view options and configure the content type or HTTP status when needed:
+A controller action can pass data to a view and specify the response content type and HTTP status.
 
 ```php
 return $this->view(
     'index',
-    [],             // View options
-    View::HTML,     // Content type
-    200             // HTTP status
+    ['title' => 'Welcome to PHP Luminova'],
+    'html',
+    200
 );
 ```
 
@@ -229,28 +191,26 @@ The view name refers to a template in your application's configured view paths. 
 
 ## Novakit commands
 
-Novakit provides commands for common project tasks. Examples:
+Run these commands from the project root.
 
 | Command | Purpose |
 | --- | --- |
-| `php novakit list` | List all available command. |
+| `php novakit list` | List available commands. |
 | `php novakit server` | Start the local development server. |
-| `php novakit generate:key` | Generate an application encryption key. |
+| `php novakit generate:key` | Generate a key for a new application. |
+| `php novakit task:run` | Process database-backed tasks. |
+| `php novakit cron:run` | Run due filesystem tasks. |
 | `php novakit sitemap` | Generate the site's XML sitemap. |
-
-Run the relevant command from your project root. Check the documentation for the full command list and any command-specific options.
 
 ## Configuration
 
-Application settings are managed through the project's environment configuration and config files. Review the generated project configuration before deployment.
+Review `.env` and `app/Config/` before deployment. Serve the application from `public/` with Apache or Nginx. See [Web Server Configuration](https://luminova.ng/docs/0.0.0/introduction/installation).
 
 - Keep production secrets and credentials out of source control.
 - Ensure `writeable/` is writable by the application process, with permissions limited to what the application needs.
 - Configure session and cookie settings for your production domain.
 - Set the appropriate production environment mode so assets and runtime behavior use production settings.
 - Install optional packages and PHP extensions only for the features your application uses.
-
-For configuration keys and deployment guidance, use the [Luminova documentation](https://luminova.ng/docs).
 
 ## Documentation and support
 

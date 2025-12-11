@@ -8,7 +8,7 @@ declare(strict_types=1);
  * @copyright (c) Nanoblock Technology Ltd
  * @license See LICENSE file
  * @link https://luminova.ng
- * @see https://luminova.ng/docs/0.0.0/global/functions
+ * @link https://luminova.ng/docs/0.0.0/global-helpers/namespaced-helper-functions
  */
 namespace Luminova\Funcs;
 

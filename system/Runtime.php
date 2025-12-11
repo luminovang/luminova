@@ -55,6 +55,10 @@ use Luminova\Exceptions\InvalidArgumentException;
  * > - Data is lost at the end of each request.
  * > - Values are not shared across processes or workers.
  * > - Nothing is written to disk.
+ *
+ * @phpstan-type SystemKeys 'luminova.b.query.debug'|'luminova.b.db.alter_drop_columns'|'luminova.b.db.check_alter_table'|'luminova.b.migration.success'|'luminova.b.alter.success'|'luminova.O.db.transaction'|'luminova.a.db.query.profiling'|'luminova.a.class.metadata'|'luminova.s.template.context'
+ *
+ * @see https://luminova.ng/docs/0.0.0/foundation-classes/runtime-utility-class
  */
 final class Runtime
 {
@@ -1697,11 +1701,10 @@ final class Runtime
     /**
      * Store a shared value by key.
      *
-     * Saves a value in the shared storage. If both the existing value and
-     * the new value are arrays, they are merged using `array_replace`,
-     * with the new values overriding existing ones.
+     * Saves a value in the shared storage. 
+     * If both the existing value and the new value are arrays, they are merged using `array_replace`, with the new values overriding existing ones.
      *
-     * @param string $key The storage key.
+     * @param SystemKeys|string $key The storage key.
      * @param mixed $value The value to store.
      *
      * @return mixed Returns the stored value.
@@ -1714,6 +1717,8 @@ final class Runtime
      * Runtime::set('config', ['debug' => true]);
      * Runtime::set('config', ['cache' => false]); // merges with existing array
      * ```
+     *
+     * @see https://luminova.ng/docs/0.0.0/caching/runtime-memory-cache#lmv-docs-set
      */
     public static function set(string $key, mixed $value): mixed
     {
@@ -1733,7 +1738,7 @@ final class Runtime
      * Ensures the storage key exists as an array, then assigns the value
      * at the given index.
      *
-     * @param string $key The storage key.
+     * @param SystemKeys|string $key The storage key.
      * @param string|int $index The array index to add value.
      * @param mixed $value The value to store.
      *
@@ -1762,7 +1767,7 @@ final class Runtime
      * Retrieves a value stored under the specified key.
      * Returns `null` if the key does not exist.
      *
-     * @param string $key The key to retrieve.
+     * @param SystemKeys|string $key The key to retrieve.
      *
      * @return mixed Returns the stored value or `null` if not found.
      *
@@ -1781,7 +1786,7 @@ final class Runtime
     /**
      * Check if a key exists in the shared storage.
      *
-     * @param string $key The key to check.
+     * @param SystemKeys|string $key The key to check.
      *
      * @return bool Return true if the key exists, false otherwise.
      *
@@ -1802,9 +1807,9 @@ final class Runtime
      *
      * By default, this method protects Luminova internal keys and will not
      * remove framework-owned storage entries. To force removal of a core
-     * key, explicitly set `$user` to false.
+     * key, explicitly set `$userDefined` to false.
      *
-     * @param string $key  The storage key to remove.
+     * @param SystemKeys|string $key  The storage key to remove.
      * @param bool $userDefined Whether to enforce protection for core keys.
      *
      * @return void
@@ -1882,7 +1887,7 @@ final class Runtime
      * Profiling is only active when debugging is enabled and the application
      * is not running in production.
      *
-     * @param 'start|'stop' $mode The profiling mode (typically: `start` or `stop`).
+     * @param 'start'|'stop' $mode The profiling mode (typically: `start` or `stop`).
      * @param null|array{
      *     command:string,
      *     name:string,
