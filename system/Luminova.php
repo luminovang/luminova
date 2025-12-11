@@ -41,7 +41,7 @@ final class Luminova
      * 
      * @var string VERSION
      */
-    public const VERSION = '3.9.3';
+    public const VERSION = '3.9.5';
 
     /**
      * Framework version name.
@@ -282,8 +282,7 @@ final class Luminova
      * @param bool $shared Whether to reuse a shared instance (default: true).
      * @param string|null $abstract Optional parent class or interface the instance must satisfy.
      *
-     * @return \Luminova\Config\Configuration|\Luminova\Config\CronTaskConfig
-     *      |\App\Config\Template|\Luminova\Config\DatabaseConfig|object|null 
+     * @return \Luminova\Base\AbstractConfig|\App\Config\Template|\Luminova\Base\Database\AbstractConfig|object|null 
      * Returns the configuration instance, or null if the class does not exist.
      *
      * @throws InvalidArgumentException If the resolved instance does not satisfy
@@ -465,7 +464,7 @@ final class Luminova
      * @param int $status HTTP status code.
      * @param string $message Termination message.
      * @param string|null $title Optional response title.
-     * @param int $retry Cache retry duration in seconds.
+     * @param string|int $retry Cache `Retry-After` header value.
      * @param null|'html'|'xml'|'json'|'plain' $httpOutput HTTP output format.
      * @param bool $hookOnTerminated Whether to trigger the `onTerminated` hook.
      *
@@ -475,7 +474,7 @@ final class Luminova
         int $status,
         string $message,
         ?string $title = null,
-        int $retry = 3600,
+        string|int $retry = 3600,
         ?string $httpOutput = null,
         bool $hookOnTerminated = true
     ): never 

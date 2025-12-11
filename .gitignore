@@ -12,6 +12,7 @@ cli.help
 .fleet
 .idea
 .vscode
+.dockerignore
 package.json
 .phpvci.admin.php
 Dockerfile

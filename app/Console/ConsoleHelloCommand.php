@@ -10,7 +10,7 @@ declare(strict_types=1);
  */
 namespace App\Console;
 
-use \Luminova\Base\Console;
+use \Luminova\Base\Cli\AbstractConsole;
 
 /**
  * This class demonstrates how to create a CLI console command 
@@ -18,7 +18,7 @@ use \Luminova\Base\Console;
  * 
  * @see /bin/.novakit-console.php
  */
-class ConsoleHelloCommand extends Console 
+class ConsoleHelloCommand extends AbstractConsole 
 {
     /**
      * {@inheritdoc}

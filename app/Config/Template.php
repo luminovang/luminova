@@ -14,6 +14,7 @@ namespace App\Config;
  * Template configuration for Luminova views.
  *
  * @see https://luminova.ng/docs/0.0.0/templates/config
+ * @see Luminova\Template\View
  */
 final class Template 
 { 
@@ -21,7 +22,7 @@ final class Template
      * The template engine used to render application views.
      * 
      * Supported options:  
-     * - `default` → No extra configuration required {@see enableDefaultTemplateLayout}
+     * - `default` → No extra configuration required {@see enablePhpTemplateLayout}
      * - `smarty`  → Configure under `/app/Config/Templates/Smarty/`  
      * - `twig`    → Configure under `/app/Config/Templates/Twig/`  
      * 
@@ -35,10 +36,8 @@ final class Template
      * 
      * When enabled:  
      * - Use `$self->propertyName` instead of `$this->propertyName`.  
-     * - Expose properties via `$this->view->export(...)` in the application 
-     *   class or `$this->app->view->export(...)` in controllers.  
-     * - Template variables are accessible directly as `$varName` instead 
-     *   of `$this->varName`.  
+     * - Expose properties via `$this->tpl->export(...)` in the controllers class.
+     * - Template variables are accessible directly as `$varName` instead of `$this->varName`.  
      * 
      * @var bool $templateIsolation (default: `false`)
      */
@@ -63,8 +62,17 @@ final class Template
      * > When disabled (`false`), the `$this->layout` object in templates will be `NULL`.
      * To use layouts in that case, you must set them up manually.
      *
-     * @var bool $enableDefaultTemplateLayout (default: `false`)
-     * @see https://luminova.ng/docs/0.0.0/templates/php-layout-engine
+     * @var bool $enablePhpTemplateLayout (default: `false`)
+     * 
+     * @see Luminova\Template\Engines\Layout
+     * @link https://luminova.ng/docs/0.0.0/templates/php-layout-engine
+     */
+    public bool $enablePhpTemplateLayout = false;
+
+    /**
+     * @deprecated Use $enablePhpTemplateLayout instead.
+     *
+     * @var bool $enableDefaultTemplateLayout
      */
     public bool $enableDefaultTemplateLayout = false;
 

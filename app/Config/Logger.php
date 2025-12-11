@@ -10,14 +10,14 @@ declare(strict_types=1);
  */
 namespace App\Config;
 
-use \Luminova\Time\Time;
+use Luminova\Time\Time;
 use \Psr\Log\AbstractLogger;
-use \Luminova\Http\Network\IP;
-use \Luminova\Logger\NovaLogger;
-use \Luminova\Config\Configuration;
-use \Luminova\Interface\RequestInterface;
+use Luminova\Http\Network\IP;
+use Luminova\Logger\NovaLogger;
+use Luminova\Base\AbstractConfig;
+use Luminova\Interface\RequestInterface;
 
-final class Logger extends Configuration
+final class Logger extends AbstractConfig
 {
     /**
      * Header key to extract and include in the log context, if present.
@@ -102,9 +102,9 @@ final class Logger extends Configuration
         string $message, 
         string $level, 
         array $context
-    ): ?string 
+    ): ?string
     {
-        $message = ($logger instanceof NovaLogger) 
+        $message = ($logger instanceof NovaLogger)
             ? $logger->message($level, $message, $context, true)
             : $message;
         $url = htmlspecialchars($request->getUrl());

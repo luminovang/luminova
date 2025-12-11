@@ -12,7 +12,7 @@ declare(strict_types=1);
  */
 namespace Luminova\Funcs;
 
-if (defined('BOOT_WARMUP_STARTED')) {
+if (defined('APP_BOOT_WARMUP_COMPLETED')) {
     return;
 }
 

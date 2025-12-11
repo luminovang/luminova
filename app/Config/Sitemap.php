@@ -12,12 +12,12 @@ declare(strict_types=1);
  */
 namespace App\Config;
 
-use \Luminova\Config\Configuration;
+use \Luminova\Base\AbstractConfig;
 
 /**
  * CLI novakit sitemap, broken links, site link-tree generator configuration
  */
-final class Sitemap extends Configuration
+final class Sitemap extends AbstractConfig
 {
     /**
      * Maximum number of URLs to scan when generating the sitemap.
@@ -76,7 +76,7 @@ final class Sitemap extends Configuration
      * $config->scanUrlPrefix = 'blog'; // scan only URLs starting with /blog
      * ```
      */
-    public string $scanUrlPrefix = '';
+    public string $scanUrlPrefix = '/';
 
     /**
      * How often the page is expected to change.
@@ -145,7 +145,7 @@ final class Sitemap extends Configuration
      *
      * Use view file names (without extension) as keys and route patterns as values.
      *
-     * @var array<string,string> $viewUrlPatterns Patterns to extract last modify timestamp
+     * @var array<string,string> $routeSegmentPatterns Patterns to extract last modify timestamp
      *
      * @example - Example:
      * Suppose the URL https://example.com/blog/blog-id corresponds to the `blog.php` file
@@ -159,12 +159,12 @@ final class Sitemap extends Configuration
      * You would register this pattern as:
      *
      * ```php
-     * $config->viewUrlPatterns = [
+     * $config->routeSegmentPatterns = [
      *     'blog' => '/blog/([a-zA-Z0-9-]+)'
      * ];
      * ```
      */
-    public array $viewUrlPatterns = [];
+    public array $routeSegmentPatterns = [];
 
     /**
      * XPath selector to extract page descriptions when building a LinkTree.

@@ -10,9 +10,9 @@ declare(strict_types=1);
 */
 namespace App\Config;
 
-use \Luminova\Config\Configuration;
+use Luminova\Base\AbstractConfig;
 
-final class App extends Configuration
+final class App extends AbstractConfig
 {
     /**
      * On create overrides.

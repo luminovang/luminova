@@ -16,7 +16,7 @@ declare(strict_types=1);
  * @link      https://luminova.ng
  * @see       https://luminova.ng/docs/0.0.0/configs/structured-data
  */
-use function \Luminova\Funcs\{locale, href, asset};
+use function Luminova\Funcs\{locale, href, asset};
 
 return [
     'id'          => href(null, true),

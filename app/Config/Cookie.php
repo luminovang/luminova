@@ -10,17 +10,14 @@ declare(strict_types=1);
  */
 namespace App\Config;
 
-use \Luminova\Config\Configuration;
+use Luminova\Base\AbstractConfig;
 
-final class Cookie extends Configuration
+/**
+ * @see Luminova\Cookies\Cookie
+ * @see Luminova\Cookies\FileJar
+ */
+final class Cookie extends AbstractConfig
 {
-    /**
-     * The directory where cookie-related data may be stored on the server.
-     *
-     * @var string $savePath
-     */
-    public string $savePath = ''; 
-
     /**
      * The cookie's expiration time in seconds.
      * 

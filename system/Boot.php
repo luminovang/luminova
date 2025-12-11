@@ -24,8 +24,8 @@ use Luminova\Utility\Version;
 use Luminova\Command\Terminal;
 use Luminova\Foundation\Error\Error;
 use Luminova\Foundation\Module\Factory;
-use Luminova\Foundation\Core\Application;
 use Luminova\Foundation\Module\Autoloader;
+use Luminova\Foundation\Core\AbstractApplication;
 use function strlen;
 use function substr;
 
@@ -78,7 +78,7 @@ final class Boot
      * This method is intended for web and API entry points, typically
      * `public/index.php`.
      *
-     * @return Application|\App\Application<Application> The application instance.
+     * @return AbstractApplication|\App\Application The application instance.
      *
      * @example - Usage (public/index.php):
      * ```php
@@ -93,7 +93,7 @@ final class Boot
      * @see self::cli()
      * @see ../public/index.php
      */
-    public static function http(): Application
+    public static function http(): AbstractApplication
     {
         self::init();
 
@@ -269,7 +269,7 @@ final class Boot
         defined('TMPDIR') || define('TMPDIR', APP_BASE_PATH . '/writeable/tmp');
         putenv('TMPDIR=' . TMPDIR);
 
-        if (defined('BOOT_WARMUP_STARTED')) {
+        if (defined('APP_BOOT_WARMUP_COMPLETED')) {
             self::override();
             return;
         }
@@ -305,7 +305,7 @@ final class Boot
 
         self::setAppDefaults();
 
-        define('BOOT_WARMUP_STARTED', true);
+        define('APP_BOOT_WARMUP_COMPLETED', true);
 
         if(MAINTENANCE){
             return;
@@ -416,11 +416,11 @@ final class Boot
      * Searches the framework's default error templates directory first,
      * followed by the application's error defaults directory.
      *
-     * When PHPVCI shared autoloading is enabled, framework templates are
+     * When PHPVCI shared auto-loading is enabled, framework templates are
      * resolved from the shared framework installation.
      *
      * @param 'xxx.php'|'errors.php'|'view.error.php'|'maintenance.php' $filename The error template filename.
-     * @param bool $appOnly Whether to restrict lookup to application error templates.
+     * @param 'app'|'system'|null $mode Mode to restrict lookup for error templates.
      *
      * @return string|null Returns the absolute template file path, or null if not found.
      * 
@@ -430,23 +430,18 @@ final class Boot
      */
     public static function resolveErrorTemplate(
         string $filename = 'xxx.php',
-        bool $appOnly = false
+        ?string $mode = null
     ): ?string
     {
         $filename = ltrim($filename, '/\\');
-        $files = [];
-
-        if(!$appOnly){
-            $base = self::isPhpVciAutoload() 
-                ? self::$phpvci['paths']['target']
-                : __DIR__ . '/';
- 
-            $files[] = "{$base}Foundation/Error/Templates/{$filename}";
-        }
-
-        if(defined('APP_BASE_PATH')){
-            $files[] = APP_BASE_PATH . "/app/Errors/Defaults/{$filename}";
-        }
+        $files = match($mode) {
+            'app'    => [self::appErrors($filename)],
+            'system' => [self::sysErrors($filename)],
+            default  => [
+                self::appErrors($filename),
+                self::sysErrors($filename)
+            ]
+        };
 
         foreach($files as $file){
             if (is_file($file)) {
@@ -455,6 +450,40 @@ final class Boot
         }
 
         return null;
+    }
+
+    /**
+     * Undocumented function
+     *
+     * @param string $filename
+     * 
+     * @return string
+     */
+    private static function appErrors(string $filename): string 
+    {
+        $base = defined('APP_BASE_PATH') 
+            ? APP_BASE_PATH 
+            : self::toPath(dirname(__DIR__), '');
+
+        return "{$base}/app/Errors/Defaults/{$filename}";
+    }
+
+    /**
+     * Undocumented function
+     *
+     * @param string $filename
+     * 
+     * @return string
+     */
+    private static function sysErrors(string $filename): string 
+    {
+        $base = self::isPhpVciAutoload() 
+            ? self::$phpvci['paths']['target']
+            : (defined('APP_BASE_PATH') 
+                ? APP_BASE_PATH 
+                : self::toPath(dirname(__DIR__), '')) . '/';
+ 
+        return "{$base}system/Foundation/Error/Templates/{$filename}";
     }
 
     /**
@@ -554,8 +583,8 @@ final class Boot
         $file = self::resolveErrorTemplate('xxx.php');
 
         if($file !== null){
-            $description = $title;
-            $message = preg_replace('/&lt;br\s*\/?&gt;/i', ' ', $escaped) 
+            $description .= ' ';
+            $description .= preg_replace('/&lt;br\s*\/?&gt;/i', ' ', $escaped) 
                 ?? $escaped;
 
             include $file;
@@ -932,7 +961,7 @@ final class Boot
 
             $file = self::resolveErrorTemplate(
                 'maintenance.php', 
-                appOnly: true
+                'app'
             );
 
             if($file === null){
@@ -1060,7 +1089,7 @@ final class Boot
             );
 
             $rendered = false;
-            $isExpired = $cache->setKey(Kernel::getCacheId())
+            $isExpired = $cache->setKey(Kernel::getRequestCacheId())
                 ->setUri($uri)
                 ->expired($matches[1]);
 

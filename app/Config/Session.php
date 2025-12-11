@@ -12,9 +12,14 @@ declare(strict_types=1);
  */
 namespace App\Config;
 
-use Luminova\Config\Configuration;
+use Luminova\Base\AbstractConfig;
 
-final class Session extends Configuration
+/**
+ * @see Luminova\Sessions\Session
+ * @see Luminova\Sessions\Managers\SessionManager
+ * @see Luminova\Sessions\Managers\CookieManager
+ */
+final class Session extends AbstractConfig
 {
     /**
      * The name of the session cookie.

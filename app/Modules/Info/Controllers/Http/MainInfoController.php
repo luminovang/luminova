@@ -9,10 +9,10 @@
  */
 namespace App\Modules\Info\Controllers\Http;
 
-use \Luminova\Base\Controller;
-use \Luminova\Attributes\Route;
-use \Luminova\Attributes\Prefix;
-use \App\Errors\Controllers\AppError;
+use Luminova\Attributes\Route;
+use Luminova\Attributes\Prefix;
+use App\Errors\Controllers\AppError;
+use Luminova\Base\http\AbstractController;
 
 /**
  * Example: Luminova HMVC module controller.
@@ -25,7 +25,7 @@ use \App\Errors\Controllers\AppError;
  * @see /app/Application.php For module namespace registration.
  */
 #[Prefix(pattern: '/info/(:root)', onError: [AppError::class, 'onWebError'])]
-class MainInfoController extends Controller
+class MainInfoController extends AbstractController
 {
     /**
      * {@inheritDoc}

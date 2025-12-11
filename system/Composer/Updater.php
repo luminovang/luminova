@@ -144,7 +144,7 @@ final class Updater
      */
     private static function bootstrap(): void
     {
-        if (!defined('BOOT_WARMUP_STARTED') && !class_exists(Boot::class)) {
+        if (!defined('APP_BOOT_WARMUP_COMPLETED') && !class_exists(Boot::class)) {
             $cwd = getcwd();
             $paths = [];
 

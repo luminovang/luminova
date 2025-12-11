@@ -10,10 +10,10 @@ declare(strict_types=1);
  */
 namespace App\Controllers\Http;
 
-use \Luminova\Base\Controller;
-use \Luminova\Attributes\Route;
-use \Luminova\Attributes\Prefix;
-use \App\Errors\Controllers\AppError;
+use Luminova\Attributes\Route; 
+use Luminova\Attributes\Prefix;
+use App\Errors\Controllers\AppError;
+use Luminova\Base\Http\AbstractController;
 
 /**
  * Example: Default Luminova MVC controller.
@@ -26,7 +26,7 @@ use \App\Errors\Controllers\AppError;
     exclude: ['api', 'webhook'], 
     onError: [AppError::class, 'onWebError']
 )]
-class MainController extends Controller 
+class MainController extends AbstractController 
 {
     /**
      * Handles the root homepage route ("/").

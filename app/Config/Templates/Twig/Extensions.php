@@ -19,6 +19,8 @@ use \Twig\TwigFunction;
 
 /**
  * Twig helper template functions.
+ * 
+ * @template T of object
  *
  * Provides access to global functions, constants, static methods, class instantiation,
  * environment variables, request information, and common template helpers directly from Twig templates.
@@ -26,8 +28,8 @@ use \Twig\TwigFunction;
  * @method static mixed fn(string $function, mixed ...$args) Call any global function.
  * @method static mixed const(string $name) Get the value of a defined constant.
  * @method static mixed static(string $class, string $member, mixed ...$args) Call a static member of a class.
- * @method static object<\T> new(string $class, mixed ...$args) Instantiate a class.
- * @method static DateTimeImmutable now() Get the current timestamp as DateTimeImmutable.
+ * @method static T<object> new(string $class, mixed ...$args) Instantiate a class.
+ * @method static \DateTimeImmutable now() Get the current timestamp as DateTimeImmutable.
  * 
  * @see https://luminova.ng/docs/0.0.0/templates/twig
  * @example - Examples:

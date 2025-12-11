@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 /**
- * HTTP Request Security Configuration for Luminova Framework.
+ * Application Security Configuration for Luminova Framework.
  *
  * This configuration class manages security settings for incoming HTTP requests,
  * including CORS handling, origin validation, and trusted hosts.
@@ -13,9 +13,9 @@ declare(strict_types=1);
  */
 namespace App\Config;
 
-use Luminova\Config\Configuration;
+use Luminova\Base\AbstractConfig;
 
-final class Security extends Configuration
+final class Security extends AbstractConfig
 {
     /**
      * Default permissions for newly created files (Unix-style).
@@ -24,6 +24,8 @@ final class Security extends Configuration
      * - Good for most applications — it prevents others from modifying your files.
      *
      * @var int $filePermissions Default: `0644`
+     * 
+     * @see Luminova\Storage\Filesystem
      */
     public static int $filePermissions = 0644;
 
@@ -36,6 +38,8 @@ final class Security extends Configuration
      *   preventing unauthorized modifications.
      *
      * @var int $dirPermissions Default: `0755`
+     * 
+     * @see Luminova\Storage\Filesystem
      */
     public static int $dirPermissions = 0755;
 
@@ -60,6 +64,9 @@ final class Security extends Configuration
      * Or a custom URI prefix to enforce CORS security only (e.g, `users`)
      *
      * @var string $httpCorsPolicyMode
+     * 
+     * @see Luminova\Http\Header::send()
+     * @see Luminova\Http\Header::parse()
      */
     public static string $httpCorsPolicyMode = 'api';
 
@@ -69,6 +76,9 @@ final class Security extends Configuration
      * If true, any request without an Origin header will be forbidden.
      *
      * @var bool $forbidEmptyOrigin
+     * 
+     * @see Luminova\Http\Header::send()
+     * @see Luminova\Http\Header::parse()
      */
     public static bool $forbidEmptyOrigin = false;
 
@@ -79,6 +89,9 @@ final class Security extends Configuration
      * in CORS responses.
      *
      * @var bool $allowCredentials
+     * 
+     * @see Luminova\Http\Header::send()
+     * @see Luminova\Http\Header::parse()
      */
     public static bool $allowCredentials = true;
 
@@ -102,6 +115,9 @@ final class Security extends Configuration
      * - A custom port: `api.example.com:8443`
      *
      * @var string|string[] $allowOrigins
+     * 
+     * @see Luminova\Http\Header::send()
+     * @see Luminova\Http\Header::parse()
      *
      * @example - Example:
      * ```php
@@ -122,6 +138,11 @@ final class Security extends Configuration
      * `Access-Control-Allow-Headers` response. An empty array allows all headers.
      *
      * @var string[] $allowHeaders
+     * 
+     * @see Luminova\Http\Header::send()
+     * @see Luminova\Http\Header::parse()
+     * @see Luminova\Http\Header::isHeadersAllowed()
+     * 
      * @example - Example:
      * ```php
      * $allowHeaders = [
@@ -143,6 +164,8 @@ final class Security extends Configuration
      * are explicitly listed in `Access-Control-Expose-Headers`.
      *
      * @var string[] $exposeHeaders
+     * 
+     * @see Luminova\Http\Header::send()
      *
      * @example - Example:
      * ```php
@@ -195,6 +218,10 @@ final class Security extends Configuration
 
     /**
      * Trusted proxy IP addresses and CIDR subnets.
+     * 
+     * - Requests coming from these IPs will be treated as trusted.  
+     * - Useful if your app is behind a load balancer or CDN.  
+     * - Example: `['192.168.1.10', '10.0.0.0/8']`. 
      *
      * @var string[] $trustedProxies
      * 
@@ -202,6 +229,42 @@ final class Security extends Configuration
      * @see Luminova\Http\Network\IP::isTrustedProxy()
      */
     public static array $trustedProxies = [];
+
+    /**
+     * Credential keys to mask in error messages and log output.
+     *
+     * Applications can extend this list with custom sensitive field names.
+     * 
+     * @see Luminova\Foundation\Error\Error::mask()
+     */
+    public static array $maskErrorMessageCredentials = [
+        // Authentication and credentials
+        'password', 'passwd', 'pass', 'pwd',
+        'secret', 'credential', 'credentials',
+        'authorization', 'auth', 'auth_token',
+
+        // Tokens and API credentials
+        'token', 'access_token', 'refresh_token',
+        'id_token', 'api_key', 'apikey',
+        'client_id', 'client_secret',
+
+        // Cryptographic keys
+        'private_key', 'public_key', 'secret_key',
+        'signing_key', 'encryption_key', 'encryption_secret',
+        'signature',
+
+        // User and account information
+        'username', 'email',
+
+        // Database credentials and connections
+        'database', 'db:database', 'dsn',
+        'connection_string', 'db_password',
+        'db_user', 'db_username',
+
+        // Session and request security
+        'cookie', 'set-cookie', 'session',
+        'session_id', 'csrf', 'csrf_token',
+    ];
 
     /**
      * Apply API-style security to all HTTP requests.

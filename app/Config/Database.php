@@ -10,9 +10,12 @@ declare(strict_types=1);
  */
 namespace App\Config;
 
-use \Luminova\Config\DatabaseConfig;
+use Luminova\Base\Database\AbstractConfig;
 
-class Database extends DatabaseConfig
+/**
+ * @see Luminova\Database\Connection
+ */
+class Database extends AbstractConfig
 {
     /**
      * {@inheritDoc}

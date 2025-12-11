@@ -10,44 +10,63 @@ declare(strict_types=1);
  */
 namespace App\Config;
 
-use \Luminova\Config\Configuration;
+use Luminova\Base\AbstractConfig;
 
-final class IPConfig extends Configuration
+final class IPConfig extends AbstractConfig
 {
     /**
-     * Which IP lookup service to use.
-     * 
-     * - **'ipapi'** → Simple IP geolocation and info lookup.  
-     * - **'iphub'** → Detects VPNs, proxies, and hosting providers.  
-     * 
-     * Choose based on whether you just need location data or want to block 
-     * suspicious traffic.
+     * Specifies the IP lookup provider used to retrieve IP information.
      *
-     * @var string $apiProvider ['ipapi', 'iphub']
+     * Supported providers:
+     * - `ipapi` - Provides IP geolocation and network information.
+     * - `iphub` - Provides IP intelligence, including VPN, proxy, and hosting detection.
+     *
+     * @var string $apiProvider
      */
     public string $apiProvider = 'iphub';
 
     /**
-     * Which API version to use for IPHub. 
-     * 
-     * This setting is only used if `$apiProvider` is set to 'iphub'.  
-     * Use the latest version unless you need to support older integrations.
+     * Specifies the API version used by IPHub.
      *
-     * @var string $ipHubVersion
+     * Only applies when `$apiProvider` is set to `iphub`.
+     *
+     * @var string $ipHubVersion (e.g., `v2`)
      */
     public string $ipHubVersion = 'v2';
 
     /**
-     * Your API key for the selected IP service provider.
-     * 
-     * - Get this key from the provider’s dashboard.  
-     * - Without a valid key, requests may fail or be limited.  
+     * API authentication key for the configured IP lookup provider.
+     *
+     * Obtain the key from the provider's dashboard. Some providers may
+     * require authentication or impose request limits without a valid key.
      *
      * @var string $apiKey
      */
     public string $apiKey = '';
 
     /**
+     * Determines whether detailed IP lookup results should be cached.
+     *
+     * When enabled, IP information is cached to avoid repeated external
+     * lookup requests.
+     *
+     * @var bool $cacheIpDetail
+     */
+    public bool $cacheIpDetail = true;
+
+    /**
+     * Defines the expiration time for cached IP information, in seconds.
+     *
+     * - `0` - Cache indefinitely (never expire).
+     * - `>0` - Cache until the specified expiration time.
+     *
+     * @var int $cacheExpiration (default: `7 days`)
+     */
+    public int $cacheExpiration = 604800;
+
+    /**
+     * @deprecated Use Security::$trustedProxies instead.
+     * 
      * IP addresses or CIDR subnets you trust as proxies.
      * 
      * - Requests coming from these IPs will be treated as trusted.  

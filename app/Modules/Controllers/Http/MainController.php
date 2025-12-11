@@ -9,10 +9,10 @@
  */
 namespace App\Modules\Controllers\Http;
 
-use \Luminova\Base\Controller;
-use \Luminova\Attributes\Route;
-use \Luminova\Attributes\Prefix;
-use \App\Errors\Controllers\AppError;
+use Luminova\Attributes\Route;
+use Luminova\Attributes\Prefix;
+use App\Errors\Controllers\AppError;
+use Luminova\Base\Http\AbstractController;
 
 /**
  * Example: Luminova HMVC root-scope controller.
@@ -23,7 +23,7 @@ use \App\Errors\Controllers\AppError;
  * of the root scope and handle routes without a custom module name.
  */
 #[Prefix(pattern: '/(:base)', onError: [AppError::class, 'onWebError'])]
-class MainController extends Controller
+class MainController extends AbstractController
 {
     /**
      * Handle the root (`/`) route.

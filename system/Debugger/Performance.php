@@ -162,7 +162,7 @@ final class Performance
             'Controller'    => (!empty($classMetadata['namespace'])) 
                 ? $classMetadata['namespace'] . '::' . $classMetadata['method'] . '()' 
                 : 'N/A',
-            'Cache ID'      =>  Env::get('page.caching', false) ? Kernel::getCacheId() : 'N/A',
+            'Cache ID'      =>  Env::get('page.caching', false) ? Kernel::getRequestCacheId() : 'N/A',
             'Compression'   => 'N/A',
             'Server Software' => self::esc($_SERVER['SERVER_SOFTWARE'] ?? 'Not Set'),
             'UserAgent'     => self::esc($request->getUserAgent()->toString()),
@@ -797,7 +797,6 @@ final class Performance
         ];
 
         Terminal::print(Terminal::table(
-            ['Variable', 'Values'], 
             array_map(function($key, $value) {
                 return [
                     'Variable' => $key,
@@ -811,7 +810,6 @@ final class Performance
         
             // Map the arguments to table
             Terminal::print(Terminal::table(
-                ['Name', 'Value'], 
                 array_map(function($key, $value) {
                     return [
                         'Name' => $key,
@@ -847,7 +845,6 @@ final class Performance
             }
 
             Terminal::print(Terminal::table(
-                ['Param', 'Value'], 
                 $rows
             ));
         }
@@ -857,7 +854,7 @@ final class Performance
         [$categories, $files] = self::fileInfo('cli');
    
         // Display the summary of included files by category
-        Terminal::print(Terminal::table(['Source', 'Summary'], [
+        Terminal::print(Terminal::table([
             [
                 'Source' => 'Composer Autoload Modules', 
                 'Summary' => $categories['Composer']
@@ -886,7 +883,7 @@ final class Performance
 
         Terminal::writeln('Loaded Files:');
         // Display detailed list of included files
-        Terminal::print(Terminal::table(['Category', 'File'], $files));
+        Terminal::print(Terminal::table($files));
     }
 
     /**

@@ -10,10 +10,10 @@ declare(strict_types=1);
  */
 namespace App\Controllers\Http;
 
-use \Luminova\Base\Controller;
-use \Luminova\Attributes\Route;
-use \Luminova\Attributes\Prefix;
-use \App\Errors\Controllers\AppError;
+use Luminova\Attributes\Route;
+use Luminova\Attributes\Prefix;
+use App\Errors\Controllers\AppError;
+use Luminova\Base\Http\AbstractController;
 
 /**
  * Example: Default Luminova MVC API controller.
@@ -25,7 +25,7 @@ use \App\Errors\Controllers\AppError;
     pattern: '/api/(:root)', 
     onError: [AppError::class, 'onTrigger']
 )]
-class RestController extends Controller 
+class RestController extends AbstractController 
 {
     /**
      * Handles the "/api/info" endpoint.

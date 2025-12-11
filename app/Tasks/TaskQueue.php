@@ -11,9 +11,9 @@ declare(strict_types=1);
 namespace App\Tasks;
 
 use \Closure;
-use \Luminova\Base\Queue;
+use \Luminova\Base\AbstractTaskQueue;
 
-class TaskQueue extends Queue
+class TaskQueue extends AbstractTaskQueue
 {
     /**
      * {@inheritDoc}

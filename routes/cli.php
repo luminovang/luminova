@@ -8,7 +8,7 @@ declare(strict_types=1);
  * @var \Luminova\Foundation\Core\Application $app The application object.
  * @var string $context The name of the current routing context (this file's context).
  */
-use \Luminova\Routing\Router;
+use Luminova\Routing\Router;
 
 Router::group('demo', static function(): void {
    Router::command('hello', 'DemoController::hello');

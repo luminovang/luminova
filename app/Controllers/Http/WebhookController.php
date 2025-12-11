@@ -10,14 +10,14 @@ declare(strict_types=1);
  */
 namespace App\Controllers\Http;
 
-use \Luminova\Http\Webhook;
-use \Luminova\Base\Controller;
-use \Luminova\Attributes\Route;
-use \Luminova\Attributes\Prefix;
-use function \Luminova\Funcs\root;
+use Luminova\Http\Webhook;
+use Luminova\Attributes\Route;
+use Luminova\Attributes\Prefix;
+use function Luminova\Funcs\root;
+use Luminova\Base\Http\AbstractController;
 
 #[Prefix('/webhook/(:base)', exclude: ['api'])]
-class WebhookController extends Controller 
+class WebhookController extends AbstractController 
 {
     /**
      * Webhook instance.

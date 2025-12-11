@@ -12,13 +12,12 @@ declare(strict_types=1);
  */
 namespace Luminova\Funcs;
 
-if (defined('BOOT_WARMUP_STARTED')) {
+if (defined('APP_BOOT_WARMUP_COMPLETED')) {
     return;
 }
 
 use \Throwable;
 use App\Kernel;
-use Luminova\Boot;
 use Luminova\Runtime;
 use Luminova\Luminova;
 use Luminova\AI\Agent;
@@ -33,12 +32,10 @@ use Luminova\Security\Escaper;
 use Luminova\Components\Async;
 use Luminova\Template\Response;
 use Luminova\Storage\Filesystem;
-use App\Application as MainApplication;
-use Luminova\Foundation\Core\Application;
-use Luminova\Utility\{Uuid, Ulid, Util, Mime};
+use Luminova\Foundation\Core\AbstractApplication;
 use Luminova\Foundation\Module\{Factory, Service};
+use Luminova\Utility\{Uuid, Ulid, Mime, Formatter};
 use Luminova\Http\{Request, HttpStatus, UserAgent};
-use Luminova\AI\Client\{Ollama, OpenAI, Anthropic};
 use Luminova\Cache\{FileCache, RedisCache, MemoryCache};
 use Luminova\Interface\{
     Awaitable,
@@ -162,7 +159,7 @@ function root(
  * ```
  *
  * @link https://luminova.ng/docs/0.0.0/foundation/kernel
- * @see Application::make()
+ * @see AbstractApplication::make()
  */
 function kernel(
     ?string $service = null,
@@ -196,9 +193,9 @@ function kernel(
  * @template T of Application
  *
  * @param bool $shared Whether to return the shared instance (default: true).
- * @param T|Application|null $new Optional application instance to replace the shared one.
+ * @param T|AbstractApplication|null $new Optional application instance to replace the shared one.
  *
- * @return T|MainApplication Returns a shared or newly created application instance.
+ * @return AbstractApplication|\App\Application Returns a shared or newly created application instance.
  *
  * @see https://luminova.ng/docs/0.0.0/foundation/application
  *
@@ -214,7 +211,7 @@ function kernel(
  * app(new: $customApp);
  * ```
  */
-function app(bool $shared = true, ?Application $new = null): Application
+function app(bool $shared = true, ?AbstractApplication $new = null): AbstractApplication
 {
     if ($new === null) {
         return kernel(Kernel::SERVICE_APPLICATION, $shared);
@@ -260,14 +257,14 @@ function request(bool $shared = true): RequestInterface
  * @example Send compressed JSON response:
  * ```php
  * response()
- *      ->compress()
+ *      ->enableCompression()
  *      ->json(['status' => 'OK', 'message' => 'Done!']);
  * ```
  * 
  * @example Send minified HTML response:
  * ```php
  * response()
- *      ->minify()
+ *      ->enableHtmlMinifier()
  *      ->json('<body...');
  * ```
  */
@@ -279,13 +276,9 @@ function response(
 {
     $headers ??= [];
 
-    if (!$shared) {
-        return new Response(status: $status, headers: $headers);
-    }
-
-    return Response::getInstance(status: $status, headers: $headers)
+    return Response::create($shared)
         ->setStatus($status)
-        ->headers($headers);
+        ->setHeaders($headers);
 }
 
 /**
@@ -507,56 +500,71 @@ function abort(
 }
 
 /**
- * Redirect the client to a different URI.
- * 
- * This function supports both standard `Location` header and `Refresh` header-based redirection.
+ * Redirects the client to the specified URL and terminates execution.
  *
- * @param string $uri Target URL to redirect to.
- * @param string|null $method Redirection method: 'refresh' or null for standard.
- * @param int $status HTTP redirect status code (default: 302).
+ * Supports standard HTTP redirects using the `Location` header or
+ * refresh-based redirects using the `Refresh` header. The redirect
+ * status code defaults to `302 Found`.
+ *
+ * @param string $uri The target URL to redirect to.
+ * @param bool $useRefresh Whether to use the `Refresh` header instead of `Location`.
+ * @param int $status The HTTP redirect status code (default: 302).
  *
  * @return never
- * 
+ *
  * @example - Basic redirect (302 Found):
- * 
+ *
  * ```php
  * redirect('/home');
  * ```
  *
- * @example - Redirect with 301 (Moved Permanently):
- * 
+ * @example - Permanent redirect (301 Moved Permanently):
+ *
  * ```php
  * redirect(uri: '/new-url', status: 301);
  * ```
  *
- * @example - Redirect using 'Refresh' header (useful for IIS):
- * 
+ * @example - Redirect using the Refresh header:
+ *
  * ```php
- * redirect('/dashboard', 'refresh');
+ * redirect('/dashboard', useRefresh: true);
  * ```
  */
-function redirect(string $uri, ?string $method = null, int $status = 302): never
+function redirect(string $uri, bool $useRefresh = false, int $status = 302): never
 {
-    response($status)->redirect($uri, $method);
+    response($status)->redirect($uri, $useRefresh);
     exit;
 }
 
 /**
- * Redirect the user to the previous page.
+ * Redirects the client to the previous URL.
  *
- * Attempts to use the `HTTP_REFERER` header to go back. If unavailable,
- * it falls back to the provided URI or `'/'` if none is given.
+ * Uses the HTTP referrer when it points to the current host.
+ * Otherwise, redirects to the specified fallback URI or `/`.
  *
- * @param string|null $fallback URI to redirect to if no referer is found.
- * @param string|null $method Redirection method (`refresh` or `null` for default).
- * @param int $status HTTP status code for the redirect (default: 302).
+ * @param string|null $fallback Fallback URI when no valid referrer is available.
+ * @param bool $useRefresh Whether to use the `Refresh` header instead of `Location`.
+ * @param int $status The HTTP redirect status code (default: 302).
  *
  * @return never
  */
-function back(?string $fallback = null, ?string $method = null, int $status = 302): never
+function back(?string $fallback = null, bool $useRefresh = false, int $status = 302): never
 {
-    redirect($_SERVER['HTTP_REFERER'] ?? $fallback ?? '/', $method, $status);
-    exit;
+    $referer = $_SERVER['HTTP_REFERER'] ?? '';
+
+    if ($referer !== '') {
+        $host = parse_url($referer, PHP_URL_HOST);
+        $currentHost = $_SERVER['HTTP_HOST'] ?? APP_HOSTNAME;
+
+        if (
+            $host !== null 
+            && strcasecmp($host, $currentHost) === 0
+        ) {
+            redirect($referer, $useRefresh, $status);
+        }
+    }
+
+    redirect($fallback ?? '/', $useRefresh, $status);
 }
 
 /**
@@ -576,7 +584,7 @@ function back(?string $fallback = null, ?string $method = null, int $status = 30
  * @param \Luminova\AI\Model|\BackedEnum|string $model Model enum or model name. Default: `gpt-4.1-mini`.
  * @param array<string,mixed> $options Optional request options passed to `Agent::message()`.
  *
- * @return AIAgentInterface|Anthropic|OpenAI|Ollama|array Returns the response array when `$prompt` is provided,
+ * @return AIAgentInterface|array Returns the response array when `$prompt` is provided,
  *                   otherwise returns the configured AI client instance.
  * @throws \Luminova\Exceptions\AIAgentException if error occur.
  *
@@ -1216,7 +1224,7 @@ function escape(array|string $input, string $context = 'html', string $encoding 
  * - 'default'   : Removes HTML tags.
  *
  * @param string $input The input string to be sanitized.
- * @param string $type The expected data type (e.g., `Util::SANITIZE_EMAIL`, `Util::SANITIZE_*`).
+ * @param string $type The expected data type (e.g., `Formatter::SANITIZE_EMAIL`, `Formatter::SANITIZE_*`).
  * @param string|null $replacer Replacement for disallowed characters (default: `''` blank).
  *                  If `null`, input is validated only and exception is thrown when failed.
  *
@@ -1232,11 +1240,11 @@ function escape(array|string $input, string $context = 'html', string $encoding 
  */
 function sanitize(
     string $input, 
-    string $type = Util::SANITIZE_DEFAULT, 
+    string $type = Formatter::SANITIZE_DEFAULT, 
     ?string $replacer = ''
 ): ?string 
 {
-    return Util::sanitize($input, $type, $replacer);
+    return Formatter::sanitize($input, $type, $replacer);
 }
 
 /**
@@ -1246,7 +1254,7 @@ function sanitize(
  * instead of replacing them. This ensures the input fully conforms to the expected format.
  *
  * @param string $input The string to validate strictly.
- * @param string $type The expected type (default: `Util::SANITIZE_DEFAULT`).
+ * @param string $type The expected type (default: `Formatter::SANITIZE_DEFAULT`).
  *
  * @return string Return sanitized string.
  * @throws InvalidArgumentException If the input contains invalid characters for the specified type.
@@ -1257,9 +1265,9 @@ function sanitize(
  * @see sanitize()
  * @link https://luminova.ng/docs/0.0.0/foundation/functions
  */
-function strict(string $input, string $type = Util::SANITIZE_DEFAULT): string 
+function strict(string $input, string $type = Formatter::SANITIZE_DEFAULT): string 
 {
-    $result = Util::sanitize($input, $type, null);
+    $result = Formatter::sanitize($input, $type, null);
 
     if ($result === null) {
         throw new InvalidArgumentException(
@@ -1436,22 +1444,54 @@ function is_tor(?string $ip = null, int $expiration = 2592000): bool
 }
 
 /**
- * Get the client's IP address or detailed IP information.
+ * Retrieves the client's IP address.
  *
- * If `$ipInfo` is false, this returns the client IP as a string.  
- * If `$ipInfo` is true, it returns detailed IP lookup data as an object (or null if unavailable).  
+ * @return string The client's IP address.
  *
- * @param bool  $ipInfo Set to true to fetch detailed IP information instead of just the IP (default: false).
- * @param array $metadata Optional metadata to include with the IP information result.
- *
- * @return string|object|null Return client IP as a string, IP information as an object, or null if no data is available.
+ * @see ip_info()
  * @link https://luminova.ng/docs/0.0.0/functions/ip
  */
-function ip_address(bool $ipInfo = false, array $metadata = []): string|object|null
+function ip_address(): string
 {
-    return $ipInfo 
-        ? IP::info(metadata: $metadata) 
-        : IP::get();
+    return IP::get();
+}
+
+/**
+ * Retrieves detailed information about the specified IP address or the client's IP address.
+ *
+ * Uses the client's IP address when `$ip` is null.
+ * Optionally includes additional metadata in the lookup result.
+ * Returns null if IP information is unavailable.
+ *
+ * @param string|null $ip The IP address to look up, or null to use the client's IP address.
+ * @param array $metadata Optional metadata to include in the IP lookup result.
+ *
+ * @return array{
+ *     success: bool,
+ *     provider?: string,
+ *     datetime?: string,
+ *     details?: array,
+ *     metadata?: array,
+ *     error?: array{
+ *          status: int,
+ *          message: string
+ *     }
+ * } The IP information result on success, or error details on failure.
+ *
+ * @see ip_address()
+ * @see IP::clearInfoCache() To delete cached IP details.
+ * @see \App\Config\IPConfig For API configuration.
+ * 
+ * @link https://luminova.ng/docs/0.0.0/functions/ip
+ * 
+ * > IP details are stored in `/writeable/caches/ip/` as `ip_info_{client-ip}.json`
+ */
+function ip_info(
+    ?string $ip = null, 
+    array $metadata = []
+): array
+{
+    return IP::info($ip, $metadata);
 }
 
 /**
@@ -1814,7 +1854,6 @@ function get_content(
     );
 }
 
-
 /**
  * Write or append data to a file.
  *
@@ -1907,8 +1946,7 @@ function shared(string $key, mixed $value = null, mixed $default = null): mixed
  * @param bool $shared Whether to reuse a shared instance (default: true).
  * @param string|null $abstract Optional parent class or interface the instance must satisfy.
  *
- * @return \Luminova\Config\Configuration|\Luminova\Config\CronTaskConfig
- *      |\App\Config\Template|\Luminova\Config\DatabaseConfig|object|null 
+ * @return \Luminova\Base\AbstractConfig|\App\Config\Template|\Luminova\Base\Database\AbstractConfig|object|null 
  * Returns the configuration instance, or null if the class does not exist.
  *
  * @throws InvalidArgumentException If the resolved instance does not satisfy
@@ -1990,7 +2028,6 @@ function cookie(
  * -   'session'        `\Luminova\Sessions\Session`
  * -   'cookie'         `\Luminova\Cookies\Cookie`
  * -   'functions'      `\Luminova\Foundation\Core\Functions`
- * -   'modules'        `\Luminova\Library\Modules`
  * -   'language'       `\Luminova\Components\Languages\Translator`
  * -   'escaper'        `\Luminova\Security\Escaper`
  * -   'network'        `\Luminova\Http\Network`
@@ -2009,9 +2046,9 @@ function cookie(
  * Is same as:
  * 
  * ```php
- * $config = \Luminova\Foundation\Module\Factory::config();
+ * $cookie = \Luminova\Foundation\Module\Factory::cookie();
  * // Or
- * $config = new \Luminova\Config\Configuration();
+ * $cookie = new \Luminova\Cookies\Cookie();
  * ```
  * @link https://luminova.ng/docs/0.0.0/boot/factory
  */
@@ -2142,7 +2179,7 @@ function import_lib(string $library, bool $throw = false): bool
  * @throws \Luminova\Exceptions\CacheException If there is an issue initializing the cache.
  * 
  * @see \App\Kernel::getCacheProvider()  For more details on cache provider initialization.
- * @see Luminova\Foundation\Core\ServiceKernel For more details on kernel service retrieval.
+ * @see Luminova\Foundation\Core\AbstractKernel For more details on kernel service retrieval.
  */
 function cache(
     string $driver = 'filecache', 

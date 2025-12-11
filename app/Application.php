@@ -10,9 +10,9 @@ declare(strict_types=1);
  */
 namespace App;
 
-use \Luminova\Runtime;
-use \Luminova\Logger\Logger;
-use \Luminova\Foundation\Core\Application as CoreApplication;
+use Luminova\Runtime;
+use Luminova\Logger\Logger;
+use Luminova\Foundation\Core\AbstractApplication;
 
 /**
  * @see https://luminova.ng/docs/0.0.0/foundation/application
@@ -55,7 +55,7 @@ use \Luminova\Foundation\Core\Application as CoreApplication;
  * }
  * ```
  */
-class Application extends CoreApplication 
+class Application extends AbstractApplication 
 {
     /**
      * {@inheritdoc}

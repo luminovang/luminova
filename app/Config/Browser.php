@@ -10,12 +10,14 @@ declare(strict_types=1);
 */
 namespace App\Config;
 
-use \Luminova\Config\Configuration;
+use Luminova\Base\AbstractConfig;
 
-final class Browser extends Configuration
+final class Browser extends AbstractConfig
 {
     /**
-     * An associative array of strings representing common keywords or patterns found in robots user agent string.
+     * An associative array of strings representing common keywords 
+     * or patterns found in robots user agent string.
+     * 
      * Where array key is the robot pattern or keyword and the value is the name.
      *
      * @var array<string,string> $robotPatterns
@@ -33,7 +35,9 @@ final class Browser extends Configuration
     ];
 
     /**
-     * An associative array of strings representing common keywords found in mobile device user agents.
+     * An associative array of strings representing common keywords 
+     * found in mobile device user agents.
+     * 
      * Where array key is the mobile keyword and the value is the name.
      *
      * @var array<string,string> $mobileKeywords 
@@ -57,7 +61,8 @@ final class Browser extends Configuration
     ];
 
     /**
-     * An array of strings representing common keywords or patterns found in browser user agents.
+     * An array of strings representing common keywords 
+     * or patterns found in browser user agents.
      *
      * @var string[] $browsers
      * 

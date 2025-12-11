@@ -8,7 +8,8 @@ declare(strict_types=1);
  * @copyright (c) Nanoblock Technology Ltd
  * @license See LICENSE file
  */
-use function \Luminova\Funcs\{
+use Luminova\Storage\Storage;
+use function Luminova\Funcs\{
     root,
     base_url,
 };
@@ -29,7 +30,7 @@ use function \Luminova\Funcs\{
 // Default storage configuration
 // ------------------------------------------------------------
 $__CLOUD_STORAGE_CONFIG = [
-    'default' => [
+    Storage::DEFAULT => [
         'visibility' => 'public',
         'directory_visibility' => 'public'
     ]
@@ -38,7 +39,7 @@ $__CLOUD_STORAGE_CONFIG = [
 // ------------------------------------------------------------
 // Local Filesystem storage
 // ------------------------------------------------------------
-$__CLOUD_STORAGE_CONFIG['local'] = [
+$__CLOUD_STORAGE_CONFIG[Storage::LOCAL] = [
     'base' => root('writeable/storages/'),
     'assets' => root('public/assets/'),
     'urls' => [
@@ -61,14 +62,14 @@ $__CLOUD_STORAGE_CONFIG['local'] = [
 // ------------------------------------------------------------
 // Memory storage
 // ------------------------------------------------------------
-$__CLOUD_STORAGE_CONFIG['memory'] = [
+$__CLOUD_STORAGE_CONFIG[Storage::MEMORY] = [
     'readonly' => false
 ];
 
 // ------------------------------------------------------------
 // AWS S3
 // ------------------------------------------------------------
-$__CLOUD_STORAGE_CONFIG['aws-s3'] = [
+$__CLOUD_STORAGE_CONFIG[Storage::AWS_S3] = [
     'configuration' => [
         'credentials' => [
             'key'    => 'your-key',
@@ -88,7 +89,7 @@ $__CLOUD_STORAGE_CONFIG['aws-s3'] = [
 // ------------------------------------------------------------
 // AWS ASYNC S3
 // ------------------------------------------------------------
-$__CLOUD_STORAGE_CONFIG['aws-async-s3'] = [
+$__CLOUD_STORAGE_CONFIG[Storage::AWS_ASYNC_S3] = [
     'configuration' => [
         'credentials' => [
             'key'    => 'your-key',
@@ -108,7 +109,7 @@ $__CLOUD_STORAGE_CONFIG['aws-async-s3'] = [
 // ------------------------------------------------------------
 // Azure Blob
 // ------------------------------------------------------------
-$__CLOUD_STORAGE_CONFIG['azure-blob'] = [
+$__CLOUD_STORAGE_CONFIG[Storage::AZURE_BLOB] = [
     'dns' => 'DSN-STRING-HERE',
     'container' => 'container-name',
     'base' => 'path/to/base/storage',
@@ -121,7 +122,7 @@ $__CLOUD_STORAGE_CONFIG['azure-blob'] = [
 // ------------------------------------------------------------
 // Google Cloud
 // ------------------------------------------------------------
-$__CLOUD_STORAGE_CONFIG['google-cloud'] = [
+$__CLOUD_STORAGE_CONFIG[Storage::GOOGLE_CLOUD] = [
     'configuration' => [],
     'bucket' => 'your-bucket-name',
     'base' => 'path/to/base/storage',
@@ -133,7 +134,7 @@ $__CLOUD_STORAGE_CONFIG['google-cloud'] = [
 // ------------------------------------------------------------
 // WebDav
 // ------------------------------------------------------------
-$__CLOUD_STORAGE_CONFIG['web-dev'] = [
+$__CLOUD_STORAGE_CONFIG[Storage::WEB_DEV] = [
     'baseurl'  => 'http://your-webdav-server.org/',
     'username' => 'your-bucket-name',
     'password' => 'your-password',
@@ -145,7 +146,7 @@ $__CLOUD_STORAGE_CONFIG['web-dev'] = [
 // ------------------------------------------------------------
 // FTP
 // ------------------------------------------------------------
-$__CLOUD_STORAGE_CONFIG['ftp'] = [
+$__CLOUD_STORAGE_CONFIG[Storage::FTP] = [
     'host'     => 'hostname',
     'root'     => '/root/path/',
     'username' => 'your-username',
@@ -155,7 +156,7 @@ $__CLOUD_STORAGE_CONFIG['ftp'] = [
 // ------------------------------------------------------------
 // SFTP
 // ------------------------------------------------------------
-$__CLOUD_STORAGE_CONFIG['sftp-v3'] = [
+$__CLOUD_STORAGE_CONFIG[Storage::SFTP_V3] = [
     'host'     => 'localhost',
     'username' => 'your-username',
     'password' => 'your-password',
@@ -167,7 +168,7 @@ $__CLOUD_STORAGE_CONFIG['sftp-v3'] = [
 // ------------------------------------------------------------
 // ZIP Archive
 // ------------------------------------------------------------
-$__CLOUD_STORAGE_CONFIG['zip-archive'] = [
+$__CLOUD_STORAGE_CONFIG[Storage::ZIP_ARCHIVE] = [
     'path' => '/path/to/zip/'
 ];
 

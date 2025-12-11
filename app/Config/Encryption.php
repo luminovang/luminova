@@ -10,9 +10,9 @@ declare(strict_types=1);
 */
 namespace App\Config;
 
-use \Luminova\Config\Configuration;
+use Luminova\Base\AbstractConfig;
 
-final class Encryption extends Configuration
+final class Encryption extends AbstractConfig
 {
     /**
      * Which encryption engine to use.
@@ -30,8 +30,8 @@ final class Encryption extends Configuration
      * Sodium cipher algorithm selector.
      *
      * Determines which libsodium construction is used:
-     * - 'secretbox' → sodium_crypto_secretbox_* (simple symmetric encryption)
-     * - 'aead'      → sodium_crypto_aead_xchacha20poly1305_ietf_* (supports associated data)
+     * - 'secretbox' → sodium_crypto_secretbox_* (simple symmetric encryption).
+     * - 'aead'      → sodium_crypto_aead_xchacha20poly1305_ietf_* (supports associated data).
      *
      * This value controls encryption. Decryption should rely on the
      * algorithm stored in the payload, not this config.

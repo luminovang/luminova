@@ -10,14 +10,14 @@ declare(strict_types=1);
 */
 namespace App\Config;
 
-use \Luminova\Config\Configuration;
+use Luminova\Base\AbstractConfig;
 
 /**
  * @see Luminova\Base\AIAgent
  * @see Luminova\AI\Agents\*
  * @see Luminova\AI\Agent
  */
-final class AI extends Configuration
+final class AI extends AbstractConfig
 {
     /**
      * The AI client handler to use.
@@ -91,17 +91,27 @@ final class AI extends Configuration
     public ?string $project = null;
 
     /**
-     * API version identifier sent as a header when required.
+     * API endpoint version prefix appended to the base URL.
      *
-     * Examples:
+     * Used by:
      * - OpenAI: `v1`
-     * - Anthropic: `2023-06-01`
+     * - Anthropic: `v1`
      *
      * Not used by Ollama.
      *
-     * @var string $version
+     * @var string $version (e.g., `v1`)
      */
     public string $version = 'v1';
+
+    /**
+     * API version identifier sent through the request header when required.
+     *
+     * Used by:
+     * - Anthropic: `2023-06-01`
+     *
+     * @var string $headerVersion
+     */
+    public string $headerVersion = '2023-06-01';
 
     /**
      * Optional Anthropic beta feature flags.

@@ -51,34 +51,10 @@
     "require-dev": {
         "phpunit/phpunit": "^9.1",
         "rector/rector": "0.18.3",
-        "phpstan/phpstan": "^1.10.2",
+        "phpstan/phpstan": "^2.2",
         "nikic/php-parser": "^4.17.1",
         "friendsofphp/php-cs-fixer": "^3.64",
         "phpstan/extension-installer": "^1.3"
-    },
-    "suggest": {
-        "ext-curl": "Required if using the CURLRequest class.",
-        "ext-exif": "Required for image handling with the Image class.",
-        "ext-fileinfo": "Improves MIME type detection for file uploads.",
-        "ext-gd": "Required for image manipulation using GDHandler.",
-        "ext-imagick": "Required for image manipulation using ImageMagickHandler.",
-        "ext-memcached": "Required if using Memcached with the MemcachedHandler.",
-        "ext-pdo": "Required for PDO database support.",
-        "ext-mysqli": "Required for MySQL database support.",
-        "ext-intl": "Required for locale and internationalization features.",
-        "psr/log": "Needed for applications using PSR-compatible logging.",
-        "psr/http-client": "Required when using HTTP clients like Guzzle or cURL.",
-        "guzzlehttp/guzzle": "Required for using Guzzle as an HTTP client.",
-        "phpmailer/phpmailer": "Required for sending emails using PHPMailer.",
-        "swiftmailer/swiftmailer": "Required for sending emails using SwiftMailer.",
-        "smarty/smarty": "Required to enable Smarty as a template engine.",
-        "twig/twig": "Required to enable Twig as a template engine.",
-        "league/flysystem": "Required for using cloud storage drivers via Flysystem.",
-        "nanoblocktech/psr-cache": "Enables support for PSR-6 and PSR-16 caching.",
-        "peterujah/nano-image": "Required for image resizing when using FileResponse::outputImage() method.",
-        "endroid/qr-code": "Generates inline Base64 or SVG QRcodes when using TOTP class.",
-        "luminovang/array-functions": "Backports PHP 8.4 array_* functions for older versions.",
-        "opis/closure": "Required for storing a secure string-closures for Background or Queue system task."
     },
     "autoload": {
         "psr-4": {
@@ -133,6 +109,35 @@
         "cs-fix": [
             "php-cs-fixer fix --ansi"
         ]
+    },
+    "suggest": {
+        "ext-curl": "Required for HTTP Novio client.",
+        "ext-exif": "Required for image metadata handling.",
+        "ext-fileinfo": "Improves MIME type detection.",
+        "ext-gd": "Required for image processing via GDHandler.",
+        "ext-imagick": "Required for image processing via ImageMagickHandler.",
+        "ext-memcached": "Required for caching via Memcached handler.",
+        "ext-igbinary": "Enables igbinary serialization compatibility.",
+        "ext-pdo": "Required for PDO database connection driver.",
+        "ext-mysqli": "Required for MySQL database connection driver.",
+        "ext-intl": "Required for locale and internationalization support.",
+        "ext-openssl": "Required for OpenSSL-based cryptographic operations.",
+        "psr/log": "Required for PSR-compatible logging interfaces.",
+        "psr/http-client": "Required for PSR HTTP client interfaces.",
+        "guzzlehttp/guzzle": "Provides Guzzle HTTP client support.",
+        "phpmailer/phpmailer": "Provides Mailing support when using PhpMailer driver.",
+        "swiftmailer/swiftmailer": "Provides Mailer support when using SwiftMailer driver.",
+        "smarty/smarty": "Enables Smarty template engine support.",
+        "twig/twig": "Enables Twig template engine support.",
+        "league/flysystem": "Provides cloud storage support through Storage class.",
+        "nanoblocktech/psr-cache": "Provides PSR-6 and PSR-16 caching support.",
+        "peterujah/nano-image": "Provide image resizing support via Luminova\\Storage\\Renderer class.",
+        "endroid/qr-code": "Generates Base64 and SVG QR codes for the Luminova\\Security\\TOTP class.",
+        "luminovang/array-functions": "Backports PHP 8.4 array functions for older PHP versions.",
+        "opis/closure": "Enables secure serialization of anonymous class and closure when using queueing background tasks.",
+        "firebase/php-jwt": "Provides JWT encoding/decoding support when using Luminova\\Security\\JWT class.",
+        "kreait/firebase-php": "Provides Firebase services integration when using Luminova\\Notifications\\Firebase\\Notification class.",
+        "peterujah/php-timezone-canonicalizer": "Provides advance timezone canonical name resolution and normalization when using Luminova\\Time\\Timezone::canonical() method."
     },
     "scripts-descriptions": {
         "post-update-cmd": "Runs after 'composer update' to apply luminova updates and configurations.",

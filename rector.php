@@ -24,7 +24,6 @@ use Rector\CodeQuality\Rector\FuncCall\SimplifyRegexPatternRector;
 use Rector\CodeQuality\Rector\Expression\InlineIfToExplicitIfRector;
 use Rector\CodeQuality\Rector\Class_\CompleteDynamicPropertiesRector;
 use Rector\Php55\Rector\String_\StringClassNameToClassConstantRector;
-use Rector\PHPUnit\CodeQuality\Rector\Class_\YieldDataProviderRector;
 use Rector\CodeQuality\Rector\BooleanAnd\SimplifyEmptyArrayCheckRector;
 use Rector\EarlyReturn\Rector\Return_\PreparedValueToEarlyReturnRector;
 use Rector\DeadCode\Rector\If_\UnwrapFutureCompatibleIfPhpVersionRector;
@@ -50,8 +49,7 @@ return static function (RectorConfig $config): void {
 
     $config->parallel();
     $config->bootstrapFiles([
-        __DIR__ . '/bootstrap/constants.php',
-        __DIR__ . '/bootstrap/functions.php'
+        __DIR__ . '/system/Boot.php',
     ]);
 
     //composer analyze-code
@@ -69,14 +67,12 @@ return static function (RectorConfig $config): void {
     ]);
 
     $config->skip([
-        __DIR__ . '/system/Functions/Func.php',
         __DIR__ . '/system/plugins',
         __DIR__ . '/builds',
         __DIR__ . '/dump',
         __DIR__ . '/samples',
         __DIR__ . '/libraries',
         JsonThrowOnErrorRector::class,
-        YieldDataProviderRector::class,
         CountOnNullRector::class,
         RandomFunctionRector::class,
         SimplifyRegexPatternRector::class

@@ -10,7 +10,7 @@ declare(strict_types=1);
  */
 namespace App;
 
-use Luminova\Foundation\Core\ServiceKernel;
+use Luminova\Foundation\Core\AbstractKernel;
 
 /**
  * Application service kernel.
@@ -19,7 +19,7 @@ use Luminova\Foundation\Core\ServiceKernel;
  * 
  * @link https://luminova.ng/docs/0.0.0/foundation/service-kernel
  */
-final class Kernel extends ServiceKernel
+final class Kernel extends AbstractKernel
 {
     /**
      * {@inheritDoc}

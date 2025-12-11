@@ -15,13 +15,14 @@ use Luminova\Command\Terminal;
 use Luminova\Sessions\Session;
 use Luminova\Attributes\Command;
 use Luminova\Command\Utils\Color;
+use \Luminova\Base\Cli\AbstractController;
 
 /**
  * Example CLI controller demonstrating how to implement
  * command-line tools using Luminova.
  */
 #[Group(name: 'demo')]
-class DemoController extends \Luminova\Base\Command
+class DemoController extends AbstractController
 {
     /**
      * {@inheritdoc}
